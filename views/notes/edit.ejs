@@ -1,0 +1,18 @@
+<body>
+  <!-- update the header -->
+  <h1>Edit <%= country.name %></h1>
+  <form action="/notes/<%=country._id%>?_method=PUT" method="POST"> </form>
+    <label for="name">Name:</label>
+    <input type="text" name="name" id="name" />
+
+    <label for="visited">Have you been there?</label>
+    <input type="checkbox" name="visited" id="visited" />
+    <!-- update the button text -->
+
+<label for="newNote">Enter notes:</label>
+    <input type=text name="newNote" id="newNote" />
+
+    <button type="submit">Update </button>
+  </form>
+  <a href="/notes">Back to Fruits</a>
+</body>

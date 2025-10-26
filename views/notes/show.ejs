@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Show Page</title>
+  </head>
+  <body>
+    <h1>Here Is Your country</h1>
+    <!-- if (fruit.isReadyToEat)
+    <p>This fruit is ready to eat!</p>
+    } else { 
+    <p>This fruit is not ready to eat!</p>
+    -->
+
+    <a href="/notes/">Back to notes</a>
+    <form action="/notes/<%=country._id%>?_method=DELETE" method="POST">
+  <button type="submit">Delete <%= country.name %></button>
+
+<a href="/notes/<%= country._id %>/edit">Edit <%= country.name %></a>
+<a href="/notes">Back to notes</a>
+</form>
+  </body>
+</html>

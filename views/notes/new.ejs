@@ -1,0 +1,34 @@
+<!-- views/fruits/new.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New note</title>
+  </head>
+  <body>
+    <h1>New note</h1>
+        <h1>Create a New Fruit!</h1>
+  <form action="/notes" method="POST">
+
+    <label for="name">Enter name:</label>
+    <input type=text name="name" id="name" />
+
+    <label for="visited">Have you been here?</label>
+    <input type="checkbox" name="visited" id="visited" />
+    
+    <label for="newNote">Enter notes:</label>
+    <input type=text name="newNote" id="newNote" />
+
+
+    <button type="submit">Add Fruit</button>
+  </form>
+<a href="/notes/">Back to notes</a>
+
+</body>
+
+
+
+  </body>
+</html>
