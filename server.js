@@ -2,16 +2,21 @@ const dotenv = require("dotenv");
 dotenv.config();
 const express = require("express");
 const app = express ();
+const expressLayouts = require('express-ejs-layouts'); //new
+
 const mongoose = require('mongoose');
 const methodOverride = require("method-override");
 const morgan = require("morgan");
 
-
+app.use(express.static('public')) //new
 
 mongoose.connect(process.env.MONGODB_URI);
 mongoose.connection.on("connected", () => {
   console.log(`Connected to MongoDB ${mongoose.connection.name}.`);
 });
+app.use(expressLayouts);    //new
+app.set ('layout', 'layouts/two-col');  //new
+app.set('view engine', 'ejs'); //new
 
 app.use(express.urlencoded({ extended: false }));
 app.use(methodOverride("_method")); // new

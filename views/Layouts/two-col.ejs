@@ -1,0 +1,19 @@
+
+
+
+
+<%- include('../partials/header') %>
+
+<div class="page">
+  <div class="grid-2col">
+    <aside class="map-col">
+      <%- include('../partials/map') %>   <!-- LEFT: your SVG -->
+    </aside>
+
+    <section class="panel-col">
+      <%- include('../index.ejs') %>                         <!-- RIGHT: child view renders here -->
+    </section>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
