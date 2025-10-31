@@ -8,42 +8,49 @@ const mongoose = require('mongoose');
 const methodOverride = require("method-override");
 const morgan = require("morgan");
 
-app.use(express.static('public')) //new
-
+app.use(express.static('public')); //new
+app.use(expressLayouts);    //new
+app.set ('layout', 'layouts/two-col');  //new
+app.set('view engine', 'ejs'); //new
 mongoose.connect(process.env.MONGODB_URI);
 mongoose.connection.on("connected", () => {
   console.log(`Connected to MongoDB ${mongoose.connection.name}.`);
 });
-app.use(expressLayouts);    //new
-app.set ('layout', 'layouts/two-col');  //new
-app.set('view engine', 'ejs'); //new
+
 
 app.use(express.urlencoded({ extended: false }));
 app.use(methodOverride("_method")); // new
 app.use(morgan("dev"));
 const Country = require("./models/country.js");
 
+
 //localhost/ should render the index.ejs page.      Working: 10/26 3:38PM
 app.get("/", async (req, res) => {
+ 
   res.render("index.ejs");
 });
 
 //display all notes
 app.get("/notes", async (req, res) => {
-    const allNotes = await Country.find();      //returning all documents in collection then assigning to varible once received
-    res.render("notes/index.ejs", {notes: allNotes});      //notes is now available in the ejs for allNotes
+  const code = (req.query.code)
+
+  
+  const notes = await Country.find({})
+
+  res.render('notes/index', {notes,code});
 });
-
-
-
 
 
 app.get("/notes/new", (req, res) => {
-  res.render("notes/new.ejs");
+  const prep = (req.query.code );
+  const code = {prep};
+
+  res.render('notes/new.ejs', {code:prep});
 });
 
 app.get("/notes/:countryId", async (req, res) => {
-    const currentCountry = await Country.findById(req.params.countryId);
+    const currentCountry = await Country.findById(req.params.countryId).lean();
+    
     res.render("notes/show.ejs", {country: currentCountry});
 });
 
@@ -54,9 +61,10 @@ app.post("/notes", async (req,res) => { //sets booleon for the checkbox, checkbo
     } else {
         req.body.visited = false;
     }
-    await Country.create(req.body);    //
-    res.redirect("/notes");
-})
+    const note = await Country.create(req.body);    //
+   
+    res.redirect(`/notes/${note._id}`);
+});
 
 app.delete("/notes/:countryId", async (req, res) => {
     await Country.findByIdAndDelete(req.params.countryId);
@@ -64,8 +72,9 @@ app.delete("/notes/:countryId", async (req, res) => {
 });
 
 app.get("/notes/:countryId/edit", async (req, res) => {
-  const currentCountry= await Country.findById(req.params.countryId);
-res.render("notes/edit.ejs", {
+  const currentCountry= await Country.findById(req.params.countryId).lean();
+  
+res.render("notes/edit.ejs",  {
     country:currentCountry,
 });
 });

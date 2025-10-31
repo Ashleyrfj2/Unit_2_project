@@ -1,21 +1,21 @@
 
 
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index</title>
-  </head>
-  <body>
+
     <h1>All </h1>
 <ul>
-<% notes.forEach(country => { %>
-    <li><a href="/notes/<%= country._id %>"> <%= country.name %></a></li>
-      <%   }); %>
+<h2>Notes <%= code ? `for ${code.toUpperCase()}` : '' %></h2>
+<ul>
+  <% notes.forEach(n => { %>
+    <li>
+      <a href="/notes/<%= n._id %>" ><%= n.name %></a>
+    </li>
+  <% }) %>
+</ul>
+<a href="/notes/new?<%= code ? `code=${code}` : ' ' %>" > New note</a>
+
 
 
 <!-- If I need links <a href ="/notes"> text here </a>  sends to when click-->
 </ul>
-  </body>
-</html>
+ 
+

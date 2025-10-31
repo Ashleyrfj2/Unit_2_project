@@ -1,19 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/main.css" />
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+     <link rel="stylesheet" href="public/main.css">
+    
+<script defer src="/js/main.js"></script>
+
+  </head>
+  <body>
+    <main class="two-col">
+      <section class="col-left">
+        <!-- your inline SVG or <object data="/assets/world.svg"> -->
+        <%- include('../partials/map.ejs') %>
+      </section>
+
+      <!-- Everything inside here loads/swaps via AJAX -->
+      <section id="right-col">
+        <%- body %>
+      </section>
+    </main>
+
+    
+  </body>
+</html>
 
 
 
-
-<%- include('../partials/header') %>
-
-<div class="page">
-  <div class="grid-2col">
-    <aside class="map-col">
-      <%- include('../partials/map') %>   <!-- LEFT: your SVG -->
-    </aside>
-
-    <section class="panel-col">
-      <%- include('../index.ejs') %>                         <!-- RIGHT: child view renders here -->
-    </section>
-  </div>
-</div>
-
-<%- include('../partials/footer') %>

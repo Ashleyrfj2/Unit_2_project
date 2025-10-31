@@ -1,35 +1,28 @@
-<!-- views/fruits/new.ejs -->
+<h1>New note <%= code ? `for ${code.toUpperCase()}` : '' %></h1>
 
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" href="css/main.css">
-    <title>New note</title>
-  </head>
-  <body>
-    <h1>New note</h1>
-        <h1>Create a New Fruit!</h1>
-  <form action="/notes" method="POST">
+<form action="/notes" method="POST" hx-push-url="true">
+  <!-- Tie the note to the clicked country -->
+  <input type="hidden" name="code"> <%= code ? `value="${code}"` : '' %> />
 
-    <label for="name">Enter name:</label>
-    <input type=text name="name" id="name" />
+  <label for="name">Enter name:</label>
+  <input type="text" name="name" id="name" required />
 
-    <label for="visited">Have you been here?</label>
+  <label>
     <input type="checkbox" name="visited" id="visited" />
-    
-    <label for="newNote">Enter notes:</label>
-    <input type=text name="newNote" id="newNote" />
+    Have you been here?
+  </label>
+
+  <label for="newNote">Enter notes:</label>
+  <textarea name="newNote" id="newNote" rows="4"></textarea>
+
+  <button type="submit">Save</button>
+</form>
+
+<a href="/notes?<%= code ? `code=${code}` : '' %>" hx-push-url="true">Back to notes</a>
 
 
-    <button type="submit">Add Fruit</button>
-  </form>
-<a href="/notes/">Back to notes</a>
-
-</body>
 
 
 
-  </body>
-</html>
+
+ 

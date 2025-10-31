@@ -1,25 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Show Page</title>
-        <link rel="stylesheet" href="css/main.css">
-  </head>
-  <body>
-    <h1>Here Is Your country</h1>
-    <!-- if (fruit.isReadyToEat)
-    <p>This fruit is ready to eat!</p>
-    } else { 
-    <p>This fruit is not ready to eat!</p>
-    -->
 
-    <a href="/notes/">Back to notes</a>
+    <h1>Here Is Your country</h1>
+ <h2><%= country.name %></h2>
+<p>Region: <%= country.region || '—' %></p>
+<p>Visited: <%= country.visited ? 'Yes' : 'No' %></p>
+
+
+
+
+  
+</form>
+
+   
     <form action="/notes/<%=country._id%>?_method=DELETE" method="POST">
   <button type="submit">Delete <%= country.name %></button>
 
-<a href="/notes/<%= country._id %>/edit">Edit <%= country.name %></a>
-<a href="/notes">Back to notes</a>
+<button ><a class="anchor" href="/notes/<%= country._id %>/edit">Edit <%= country.name %></a></button>
+<button><a class="anchor" href="/notes">Back to notes</a></button>
 </form>
-  </body>
-</html>
+

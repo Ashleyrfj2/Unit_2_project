@@ -1,0 +1,17 @@
+.anchor{
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+}
+button{
+    size: large;
+    padding: 20px;
+    background-color: lightpink;
+   border-radius: 12px;
+}
+sec#right-col{
+    text-align: center;
+    align-self: center;
+    border: 2px solid black;
+    padding: 10px;
+    margin: 10px;
+}
